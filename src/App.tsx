@@ -1,26 +1,26 @@
-import React from 'react';
-import Navigation from './components/Navigation';
-import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, BrainCircuit, Github, Linkedin, Mail, Menu, Sparkles, X } from 'lucide-react';
 
-function App() {
-  return (
-    <div className="bg-gray-900 text-white overflow-x-hidden">
-      <Navigation />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Contact />
-      <Footer />
-    </div>
-  );
+const projects = [
+  { title: 'CCTNS Copilot Engine', type: 'AI FOR PUBLIC SAFETY', desc: 'Voice-first natural-language analytics for police workflows: Telugu speech → cleaned intent → SQL → visual insight.', tags: ['Multi-Agent AI', 'IndicConformer', 'NL→SQL', 'CCTNS'], repo: 'https://github.com/Dineshjnld/AI4APH' },
+  { title: 'Paytm AI Hackathon', type: 'GENERATIVE AI', desc: 'A production-minded AI experience built with Team DeltaForce, integrating a Paytm staging payment flow.', tags: ['LLM', 'Payments', 'Agents', 'Hackathon'], repo: 'https://github.com/Dineshjnld/PaytmAIhackathon-deltaforce' },
+  { title: 'Copy-Move Forgery Detection', type: 'RESEARCH', desc: 'CNN-based identity-document authentication research, published through INTCEC 2024 / IEEE Xplore.', tags: ['CNN', 'Computer Vision', 'Research'], repo: 'https://github.com/Dineshjnld/Copy-move-forgery-detection' },
+  { title: 'DB Voice Copilot', type: 'APPLIED AI', desc: 'Exploration of conversational database interaction with voice and natural-language interfaces.', tags: ['Voice AI', 'Python', 'SQL'], repo: 'https://github.com/Dineshjnld/DB-Voice-Copilot' },
+];
+const stack = ['Python', 'PyTorch', 'Transformers', 'LangChain', 'FastAPI', 'React', 'Next.js', 'MongoDB', 'BigQuery', 'AWS', 'GCP', 'Docker'];
+
+export default function App() {
+  const [menu, setMenu] = useState(false), [active, setActive] = useState('All'), [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const filters = ['All', 'AI', 'Research'];
+  const visible = useMemo(() => active === 'All' ? projects : projects.filter(p => active === 'AI' ? p.type.includes('AI') || p.type.includes('GENERATIVE') : p.type === 'RESEARCH'), [active]);
+  useEffect(() => { const move = (e: MouseEvent) => setMouse({ x: e.clientX, y: e.clientY }); window.addEventListener('mousemove', move); return () => window.removeEventListener('mousemove', move); }, []);
+  return <main className="site"><div className="cursor" style={{ left: mouse.x, top: mouse.y }} /><div className="noise" /><div className="orb orb-a" /><div className="orb orb-b" />
+    <nav className="nav"><a className="brand" href="#top"><span>D</span> DINESH<span className="dot">.</span></a><div className={`navlinks ${menu ? 'open' : ''}`}>{['About','Work','Experience','Contact'].map(x => <a key={x} href={`#${x.toLowerCase()}`} onClick={() => setMenu(false)}>{x}</a>)}<a className="nav-cta" href="mailto:dineshjnld22@gmail.com">Let's build <ArrowUpRight size={15}/></a></div><button className="menu" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></nav>
+    <section id="top" className="hero section-grid"><div className="hero-copy"><div className="eyebrow"><span className="pulse"/> AI / ML ENGINEER · INDIA</div><h1>I engineer <em>intelligence</em><br/> into real products.</h1><p className="hero-text">I build production-minded AI systems across LLMs, multi-agent workflows, RAG, computer vision and data platforms — turning ambitious ideas into useful software.</p><div className="actions"><a className="primary" href="#work">Explore my work <ArrowUpRight size={17}/></a><a className="secondary" href="mailto:dineshjnld22@gmail.com"><Mail size={17}/> Get in touch</a></div><div className="proof"><span>01</span><div><b>Programmer Analyst</b><small>Cognizant · 2024 — Present</small></div><span className="line"/><span>AI</span><span>ML</span><span>GENAI</span></div></div><div className="hero-visual"><div className="scene"><div className="cube cube-1">AI</div><div className="cube cube-2">ML</div><div className="cube cube-3">LLM</div><div className="ring ring-1"/><div className="ring ring-2"/><div className="core"><BrainCircuit size={52}/><span>BUILD<br/>THINK<br/>SHIP</span></div><div className="label l1">RAG / AGENTS</div><div className="label l2">VISION</div><div className="label l3">DATA</div></div></div></section>
+    <section id="about" className="about section-grid"><div><div className="section-kicker">01 — ABOUT</div><h2>From <em>prototype</em><br/>to production.</h2></div><div className="about-copy"><p>My work sits at the intersection of software engineering and applied AI. I care about the complete path: understanding the problem, designing the system, integrating models, and shipping an interface people can actually use.</p><p>Currently working on mission-critical data pipelines while building AI products, hackathon prototypes and research systems on the side.</p><div className="mini-stats"><div><strong>4+</strong><span>AI systems</span></div><div><strong>2.5+</strong><span>years building</span></div><div><strong>1</strong><span>IEEE publication</span></div></div></div></section>
+    <section id="work" className="work section-grid"><div className="section-kicker">02 — SELECTED WORK</div><div><div className="filter">{filters.map(f => <button key={f} className={active === f ? 'active' : ''} onClick={() => setActive(f)}>{f}</button>)}</div><div className="projects">{visible.map((p,i)=><article className="project" key={p.title}><div className="project-num">0{i+1}</div><div className="project-main"><span>{p.type}</span><h3>{p.title}</h3><p>{p.desc}</p><div className="tags">{p.tags.map(t=><b key={t}>{t}</b>)}</div></div><a href={p.repo} target="_blank" rel="noreferrer" className="project-link"><Github size={18}/><ArrowUpRight size={18}/></a></article>)}</div></div></section>
+    <section id="experience" className="experience section-grid"><div><div className="section-kicker">03 — EXPERIENCE</div><h2>Systems, not<br/><em>just demos.</em></h2></div><div className="timeline"><div className="role"><span>DEC 2024 — PRESENT</span><h3>Programmer Analyst · Cognizant</h3><p>Production support for mission-critical US banking data pipelines across Mainframe JCL, AB Initio ETL and GCP BigQuery, plus an internal GenAI proof-of-concept for job-failure classification.</p></div><div className="role"><span>2024 — 2026</span><h3>AI Builder · Hackathons & Research</h3><p>Built public-safety AI, voice-to-SQL, multimodal agents, computer-vision systems and full-stack prototypes across competitive projects.</p></div></div></section>
+    <section className="stack"><div className="section-kicker">04 — TOOLKIT</div><h2>My current <em>stack.</em></h2><div className="marquee">{[...stack,...stack].map((s,i)=><span key={i}><Sparkles size={13}/>{s}</span>)}</div></section>
+    <section id="contact" className="contact"><div className="contact-card"><div className="section-kicker">05 — CONTACT</div><h2>Have a hard problem?<br/><em>Let's build it.</em></h2><p>Open to AI/ML engineering, backend and applied AI opportunities.</p><a className="primary" href="mailto:dineshjnld22@gmail.com">Start a conversation <ArrowUpRight size={17}/></a></div></section>
+    <footer><span>© 2026 Dinesh Jonnalagadda</span><div><a href="https://github.com/Dineshjnld" target="_blank"><Github size={18}/></a><a href="https://www.linkedin.com/in/dineshjnld" target="_blank"><Linkedin size={18}/></a></div><span>BUILT WITH INTENT × AI</span></footer></main>;
 }
-
-export default App;
